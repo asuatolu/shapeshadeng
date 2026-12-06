@@ -1,48 +1,57 @@
 import { motion } from "framer-motion";
 import { Battery, BatteryFull, Zap, Check } from "lucide-react";
 
-const packages = [
+export const packages = [
   {
     name: "3.6KVA Starter",
-    panel: "3KW Solar Panels",
-    batteryType: "Tubular",
+    size: "3.6KVA",
+    panels: "3KW solar panels",
     battery: "5KVAH (2×12V 220A)",
-    price: "₦2,144,500",
-    powers: ["Photocopier", "Fridge", "Fans", "TV", "Lighting"],
+    batteryType: "Tubular",
+    price: "2,144,500",
+    loads: ["Photocopier", "Fridge", "Fans", "TV", "Lighting"],
     popular: false,
     icon: Battery,
   },
   {
     name: "3.6KVA Premium",
-    panel: "3KW Solar Panels",
-    batteryType: "Lithium (LiFePO₄)",
+    size: "3.6KVA",
+    panels: "3KW solar panels",
     battery: "5KVAH (24V 200A)",
-    price: "₦2,894,500",
-    powers: ["All 3.6KVA loads", "Longer backup", "5-year battery warranty"],
+    batteryType: "Lithium (LiFePO₄)",
+    price: "2,894,500",
+    loads: ["All 3.6KVA loads", "Longer backup", "5-year battery warranty"],
     popular: false,
     icon: BatteryFull,
   },
   {
     name: "5KVA Power",
-    panel: "4KW Solar Panels",
-    batteryType: "Tubular",
+    size: "5KVA",
+    panels: "4KW solar panels",
     battery: "20KVAH (8×12V 220A)",
-    price: "₦4,187,000",
-    powers: ["AC Units", "Deep Freezer", "Multiple Rooms", "Small Office"],
+    batteryType: "Tubular",
+    price: "4,187,000",
+    loads: ["AC Units", "Deep Freezer", "Multiple Rooms", "Small Office"],
     popular: true,
     icon: Zap,
   },
   {
     name: "6.2KVA Business",
-    panel: "5KW Solar Panels",
-    batteryType: "Lithium (LiFePO₄)",
+    size: "6.2KVA",
+    panels: "5KW solar panels",
     battery: "20KVAH",
-    price: "₦6,055,500",
-    powers: ["Full Home Power", "Business Equipment", "Maximum Backup", "5-year battery warranty"],
+    batteryType: "Lithium (LiFePO₄)",
+    price: "6,055,500",
+    loads: ["Full Home Power", "Business Equipment", "Maximum Backup", "5-year battery warranty"],
     popular: false,
     icon: BatteryFull,
   },
 ];
+
+export const getPackageWhatsAppLink = (pkg: (typeof packages)[number]) => {
+  const message = `Hello Shape & Shade HiTech, I'm interested in the ${pkg.name} package (${pkg.size}, ${pkg.panels}, ${pkg.battery}) priced at ₦${pkg.price}. My name is: `;
+  return `https://wa.me/2347065646005?text=${encodeURIComponent(message)}`;
+};
 
 const PackagesSection = () => {
   return (
@@ -86,13 +95,13 @@ const PackagesSection = () => {
                 <pkg.icon className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-heading text-xl font-bold text-secondary-foreground mb-1">{pkg.name}</h3>
-              <p className="text-sm text-secondary-foreground/60 mb-1">{pkg.panel}</p>
+              <p className="text-sm text-secondary-foreground/60 mb-1">{pkg.panels}</p>
               <p className="text-sm text-secondary-foreground/60 mb-4">
                 {pkg.batteryType} — {pkg.battery}
               </p>
-              <div className="text-3xl font-heading font-bold text-gradient-solar mb-6">{pkg.price}</div>
+              <div className="text-3xl font-heading font-bold text-gradient-solar mb-6">₦{pkg.price}</div>
               <ul className="space-y-2 mb-6 flex-1">
-                {pkg.powers.map((item) => (
+                {pkg.loads.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-sm text-secondary-foreground/80">
                     <Check className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
                     {item}
@@ -100,7 +109,9 @@ const PackagesSection = () => {
                 ))}
               </ul>
               <a
-                href="#contact"
+                href={getPackageWhatsAppLink(pkg)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`block text-center py-3 rounded-xl font-semibold text-sm transition-opacity hover:opacity-90 ${
                   pkg.popular
                     ? "gradient-solar text-primary-foreground shadow-solar"
